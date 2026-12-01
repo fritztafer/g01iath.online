@@ -13,18 +13,18 @@ async function run(path=R.paths["/socials"]) {
 
     if (current === null) {
         const parent = await ready;
-        U.getElements(".header-item-parent, .header-hr, .footer-item").forEach(el => el.classList.remove("hidden"));
+        U.getElements(".header-item-parent, .header-hr-parent, .footer-item").forEach(el => el.classList.remove("hidden"));
         R.transitionHandler(parent);
-        R.fadeElements([...U.getElements(".header-item-parent, .header-hr, .header-item.active"), parent], "in");
+        R.fadeElements([...U.getElements(".header-item-parent, .header-item.active, .header-hr-parent, .header-hr-loading"), parent], "in");
         setTimeout(() => R.fadeElements([U.getElement(".footer-item")], "in"), 940);
         setTimeout(() => R.transitioning = false, R.time / 2);
     } else {
-        R.fadeElements([...U.getElements(".header-item.active"), current], "out", ready);
+        R.fadeElements([...U.getElements(".header-item.active, .header-hr-loading"), current], "out", ready);
         R.removeActive();
         const parent = await ready;
         setTimeout(() => {
             R.transitionHandler(parent, current);
-            R.fadeElements([...U.getElements(".header-item.active"), parent], "in");
+            R.fadeElements([...U.getElements(".header-item.active, .header-hr-loading"), parent], "in");
         }, R.time / 2);
         setTimeout(() => R.transitioning = false, R.time);
     }
@@ -33,7 +33,9 @@ async function run(path=R.paths["/socials"]) {
 function init() {
     U.getElement("header").innerHTML += [
         '<div class="header-item-parent hidden"></div>',
-        '<hr class="header-hr hidden">'
+        '<div class="header-hr-parent hidden">',
+            '<div class="header-hr-loading"></div>',
+        '</div>'
     ].join('');
     U.newElement("main", {}, document.body);
     U.newElement("footer", {innerHTML: [
@@ -42,17 +44,15 @@ function init() {
         '</div>'
     ].join('')}, document.body);
 
-    const headerItems = [];
+    const headerItemParent = U.getElement(".header-item-parent");
     Object.values(R.paths).forEach(path => {if (path && path.header) {
-        const item = U.newElement("a", {
+        U.newElement("a", {
             className: "header-item",
             href: "javascript:",
             onclick: () => run(path),
             textContent: path.name.toUpperCase()
-        });
-        headerItems.push(item);
+        }, headerItemParent);
     }});
-    U.getElement(".header-item-parent").append(...headerItems);
 }
 
 window.onscroll = U.scrollTop(document.documentElement);

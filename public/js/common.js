@@ -90,13 +90,16 @@ unloadCurrent(current) {
 fadeElements(elements, type, ready=Promise.resolve()) {
     elements.forEach(async (el) => {
         const activeFade = el.className === "header-item active";
+        const loadingFade = el.className === "header-hr-loading";
         el.setAttribute("style", (() => {
             if (type === "out")
                 return activeFade ? "color: var(--color); transition: color calc(var(--time) / 2) ease;" :
-                    "animation: fadeOut calc(var(--time) / 2) forwards;";
+                    loadingFade ? "animation: loadingOut var(--time) ease-in-out infinite;" :
+                        "animation: fadeOut calc(var(--time) / 2) ease forwards;";
             if (type === "in")
                 return activeFade ? "transition: color calc(var(--time) / 2) ease;" :
-                    "animation: fadeIn calc(var(--time) / 2) forwards;";
+                    loadingFade ? "animation: loadingIn calc(var(--time) / 2) ease forwards;" :
+                        "animation: fadeIn calc(var(--time) / 2) ease forwards;";
         })());
         await ready;
         setTimeout(() => el.removeAttribute("style"), R.time / 2);
