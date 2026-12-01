@@ -177,10 +177,10 @@ img {
     }
 
     .title {
-        padding-top: 8px;
-        font-size: 36px;
-        letter-spacing: 24px;
-        margin-right: -24px;
+        padding-top: 8px !important;
+        font-size: 36px !important;
+        letter-spacing: 24px !important;
+        margin-right: -24px !important;
     }
 
     .header-item {
@@ -188,7 +188,7 @@ img {
         margin-inline: 11px;
     }
 
-    .header-hr {
+    .header-hr-parent {
         width: 268px;
         margin-top: 0.54em;
         margin-bottom: 0.78em;
