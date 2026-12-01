@@ -38,23 +38,20 @@ function loadLibrary(files, path = "") {
                 stream: `//${window.location.hostname}/music/${path + key}/stream.m3u8`,
                 cover: `//${window.location.hostname}/music/.cover/${value.cover}.jpg`
             };
-        } else {
-            library[key] = loadLibrary(value, `${path + key}/`);
-        }
+        } else library[key] = loadLibrary(value, `${path + key}/`);
     }
     return library;
 }
 
 function loadPlaylist(library, playlist) {
     for (const value of Object.values(library)) {
-        const track = value;
-
-        if (!Object.hasOwn(track, "time")) {
-            loadPlaylist(track, playlist);
+        if (!Object.hasOwn(value, "time")) {
+            loadPlaylist(value, playlist);
             continue;
         }
 
-        const item = U.newElement("div", {
+        const track = value,
+        item = U.newElement("div", {
             onclick: () => player(track),
             href: "javascript:",
             className: "listen-item"
@@ -78,10 +75,13 @@ function loadPlaylist(library, playlist) {
         }),
         children = [img, btn, title, time];
 
-        if (track === P.track) activateTrack(track);
-    
         item.append(...children);
         playlist.appendChild(item);
+
+        if (track === P.track) {
+            activateTrack(track, [...playlist.children]);
+            btn.innerHTML = P.play.innerHTML;
+        }
     }
 }
 
@@ -92,15 +92,13 @@ async function player(track) {
     P.module.select(track);
 }
 
-function activateTrack(track) {
-    const items = U.getElements(".listen-item");
-
+function activateTrack(track, items=U.getElements(".listen-item")) {
     for (const item of items) {
         const title = item.querySelector(".listen-item-title"),
-            button = item.querySelector(".listen-item-button");
+            btn = item.querySelector(".listen-item-button");
         if (item.classList.contains("active")) {
             item.classList.remove("active");
-            button.innerHTML = P.icons.play;
+            btn.innerHTML = P.icons.play;
         } else if (title.textContent === track.title) item.classList.add("active");
     }
 }
