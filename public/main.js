@@ -55,7 +55,7 @@ function init() {
     }});
 }
 
-window.onscroll = U.scrollTop(document.documentElement);
+window.onscroll = () => U.scrollTop(document.documentElement);
 
 window.addEventListener("load", () => {
     init();
