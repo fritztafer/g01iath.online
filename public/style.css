@@ -104,23 +104,6 @@ img {
     background-color: var(--color);
 }
 
-@keyframes loadingOut {
-    0% {transform: scaleX(0);}
-    50% {transform: scaleX(1);}
-    100% {transform: scaleX(0);}
-}
-
-@keyframes loadingIn {
-    0% {
-        opacity: 1;
-        transform: scaleX(1);
-    }
-    100% {
-        opacity: 0;
-        transform: scaleX(1);
-    }
-}
-
 .footer-item {
     width: fit-content;
     margin: 0 auto;
@@ -213,4 +196,21 @@ img {
 @keyframes fadeOut {
     0%   {opacity: 1;}
     100% {opacity: 0;}
+}
+
+@keyframes loadingOut {
+    0% {transform: scaleX(0);}
+    50% {transform: scaleX(1);}
+    100% {transform: scaleX(0);}
+}
+
+@keyframes loadingIn {
+    0% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scaleX(1);
+    }
 }
