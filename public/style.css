@@ -101,7 +101,7 @@ img {
     top: -1px;
     transform: scaleX(0);
     transform-origin: center;
-    background-color: var(--color);
+    background-color: var(--active-color);
 }
 
 .footer-item {
