@@ -40,7 +40,7 @@ function init() {
     U.newElement("main", {}, document.body);
     U.newElement("footer", {innerHTML: [
         '<div class="footer-item hidden" style="opacity: 0;">',
-            '//G01IATH.ONLINE/2026/',
+            '//G01IATH.ONLINE/2027/',
         '</div>'
     ].join('')}, document.body);
 
